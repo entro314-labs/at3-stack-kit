@@ -38,16 +38,13 @@ We welcome feature suggestions! Please:
 1. **Fork the repository** and create your branch from `main`
 2. **Install dependencies**: `pnpm install`
 3. **Set up your environment** following the README instructions
-4. **Run tests** to ensure everything works: `pnpm test`
 
 #### Making Changes
 
 1. **Create a feature branch**: `git checkout -b feature/your-feature-name`
 2. **Make your changes** following our coding standards
-3. **Write or update tests** for your changes
-4. **Ensure all tests pass**: `pnpm test && pnpm test:e2e`
-5. **Run linting and formatting**: `pnpm lint && pnpm format`
-6. **Update documentation** if needed
+3. **Run linting and formatting**: `pnpm lint && pnpm format`
+4. **Update documentation** if needed
 
 #### Commit Guidelines
 
@@ -62,6 +59,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 ```
 
 **Types:**
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -74,6 +72,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 - `chore`: Other maintenance tasks
 
 **Examples:**
+
 ```bash
 feat(auth): add OAuth provider support
 fix(ui): resolve button hover state issue
@@ -84,7 +83,7 @@ test(auth): add sign-in form validation tests
 #### Pull Request Process
 
 1. **Update the README** if needed
-2. **Ensure CI passes** (linting, tests, build)
+2. **Ensure CI passes** (linting, type check, build)
 3. **Request review** from maintainers
 4. **Address feedback** promptly
 5. **Keep PR focused** - one feature/fix per PR
@@ -101,17 +100,20 @@ test(auth): add sign-in form validation tests
 ### Local Development
 
 1. **Clone your fork**:
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/AIT3E-stack-starter.git
    cd AIT3E-stack-starter
    ```
 
 2. **Install dependencies**:
+
    ```bash
    pnpm install
    ```
 
 3. **Set up environment**:
+
    ```bash
    cp env.example .env.local
    # Edit .env.local with your configurations
@@ -120,13 +122,6 @@ test(auth): add sign-in form validation tests
 4. **Start development server**:
    ```bash
    pnpm dev
-   ```
-
-5. **Run tests**:
-   ```bash
-   pnpm test        # Unit tests
-   pnpm test:e2e    # E2E tests
-   pnpm test:browser # Browser tests
    ```
 
 ### VS Code Setup
@@ -158,20 +153,19 @@ test(auth): add sign-in form validation tests
 
 ```tsx
 interface ButtonProps {
-  variant?: 'primary' | 'secondary';
-  size?: 'sm' | 'md' | 'lg';
-  children: React.ReactNode;
-  onClick?: () => void;
+  variant?: 'primary' | 'secondary'
+  size?: 'sm' | 'md' | 'lg'
+  children: React.ReactNode
+  onClick?: () => void
 }
 
-export const Button = ({ variant = 'primary', size = 'md', ...props }: ButtonProps) => {
-  return (
-    <button
-      className={cn(buttonVariants({ variant, size }))}
-      {...props}
-    />
-  );
-};
+export const Button = ({
+  variant = 'primary',
+  size = 'md',
+  ...props
+}: ButtonProps) => {
+  return <button className={cn(buttonVariants({ variant, size }))} {...props} />
+}
 ```
 
 ### Styling
@@ -188,26 +182,6 @@ export const Button = ({ variant = 'primary', size = 'md', ...props }: ButtonPro
 - **Group related files** in appropriate directories
 - **Export from index files** for clean imports
 - **Follow the established folder structure**
-
-### Testing
-
-- **Write tests** for new functionality
-- **Use descriptive test names** that explain the behavior
-- **Test user interactions** rather than implementation details
-- **Mock external dependencies** appropriately
-
-```tsx
-describe('SignInForm', () => {
-  it('should show validation errors for empty fields', async () => {
-    render(<SignInForm />);
-
-    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
-
-    expect(await screen.findByText(/email is required/i)).toBeInTheDocument();
-    expect(await screen.findByText(/password is required/i)).toBeInTheDocument();
-  });
-});
-```
 
 ## 🔧 Tools and Scripts
 
@@ -226,13 +200,6 @@ pnpm lint:fix         # Fix linting issues
 pnpm format           # Format code
 pnpm type-check       # TypeScript checking
 
-# Testing
-pnpm test             # Unit tests
-pnpm test:watch       # Watch mode
-pnpm test:ci          # With coverage
-pnpm test:e2e         # E2E tests
-pnpm test:browser     # Browser tests
-
 # Database
 pnpm generate:types   # Generate types
 pnpm db:status        # Check local Supabase status
@@ -245,37 +212,16 @@ The project uses Lefthook for git hooks:
 
 - **pre-commit**: Runs lint/type checks
 - **commit-msg**: Validates commit message format
-- **pre-push**: Runs tests and type checking
+- **pre-push**: Runs type checking
 
 ### OXC Configuration
 
 We use OXC tooling (`oxlint` + `oxfmt`) for:
+
 - **Fast linting**
 - **Separate linting and formatting commands**
 - **TypeScript-aware checks**
 - **Consistent code style**
-
-## 🧪 Testing Guidelines
-
-### Unit Tests (Vitest)
-
-- **Test pure functions** and component behavior
-- **Mock external dependencies** (APIs, databases)
-- **Focus on user-facing behavior** not implementation
-- **Use descriptive test names**
-
-### E2E Tests (Playwright)
-
-- **Test complete user workflows**
-- **Cover critical paths** (auth, payments, core features)
-- **Test across browsers** when relevant
-- **Keep tests maintainable** and readable
-
-### Browser Tests (Vitest Browser)
-
-- **Test DOM interactions** that need a real browser
-- **Verify visual behavior** and layout
-- **Test complex UI interactions**
 
 ## 📚 Documentation
 

@@ -24,11 +24,6 @@ pids
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
-coverage/
-*.lcov
-.nyc_output
-
 # Instrumentation
 .vscode-test
 
@@ -117,15 +112,6 @@ pids
 .yarn/install-state.gz
 .pnp.*
 
-# Testing
-coverage/
-.coverage/
-*.lcov
-.jest/
-test-results/
-playwright-report/
-test-results.xml
-
 # Storybook build outputs
 storybook-static
 
@@ -209,12 +195,6 @@ prisma/dev.db-journal
 
 # Lighthouse CI
 lighthouseci/
-
-# Playwright
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
 
 # Monorepo
 .turbo

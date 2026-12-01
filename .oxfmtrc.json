@@ -17,32 +17,22 @@
     "**/build/**",
     "**/.next/**",
     "**/out/**",
-    "**/coverage/**",
     "**/.turbo/**",
     "**/.turbopack/**",
     "**/.cache/**",
     "**/.vercel/**",
     "**/storybook-static/**",
-    "**/test-results/**",
-    "**/playwright-report/**",
     "**/*.generated.*",
     "**/*.gen.ts",
     "**/next-env.d.ts",
     "**/*.tsbuildinfo"
   ],
   "experimentalTailwindcss": {
-    "functions": [
-      "cn",
-      "clsx",
-      "cva",
-      "twMerge"
-    ]
+    "functions": ["cn", "clsx", "cva", "twMerge"]
   },
   "overrides": [
     {
-      "files": [
-        "**/*.md"
-      ],
+      "files": ["**/*.md"],
       "options": {
         "printWidth": 80
       }

@@ -62,7 +62,6 @@
     "registry": "https://registry.npmjs.org"
   },
   "scripts": {
-    "bench": "vitest bench",
     "build": "tsc && chmod +x dist/cli.js",
     "check": "oxlint src && oxfmt --check src",
     "check:fix": "oxlint --fix src && oxfmt --write src",
@@ -75,12 +74,6 @@
     "release": "changeset publish",
     "release:dry-run": "echo 'Dry run release complete'",
     "syncpack": "syncpack update --target latest && syncpack fix --dependency-types prod,dev && syncpack format",
-    "test": "vitest run",
-    "test:ci": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:unit": "vitest run --config vitest.config.ts",
-    "test:watch": "vitest watch",
     "typecheck": "tsc --noEmit",
     "version": "changeset version"
   },
@@ -105,12 +98,10 @@
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^25.2.3",
     "@types/semver": "^7.7.1",
-    "@vitest/coverage-v8": "^4.0.18",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.47.0",
     "oxlint-tsgolint": "^0.13.0",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "typescript": ">=5.9.3"

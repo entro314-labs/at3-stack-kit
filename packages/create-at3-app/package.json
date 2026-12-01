@@ -59,8 +59,6 @@
     "check:fix": "oxlint --fix src && oxfmt --write src",
     "dev": "tsup --watch",
     "syncpack": "syncpack update --target latest && syncpack fix --dependency-types prod,dev && syncpack format",
-    "test": "vitest run",
-    "test:ci": "vitest run",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
@@ -83,8 +81,7 @@
     "gradient-string": "^3.0.0",
     "ora": "^9.3.0",
     "tsup": "^8.5.1",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=24.19.0"

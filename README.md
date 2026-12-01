@@ -69,7 +69,7 @@ Full TypeScript integration with Zod validation, comprehensive type generation, 
 </svg>
 
 **Production Ready**  
-Comprehensive testing with Vitest and Playwright, PWA support, i18n, and deployment-ready configurations
+PWA support, i18n, and deployment-ready configurations
 
 </td>
 </tr>
@@ -158,7 +158,7 @@ Edge Functions, Row Level Security
 
 **AI & Tools**  
 OpenAI, Anthropic, Google AI  
-OXC (oxlint + oxfmt), Vitest, Playwright
+OXC (oxlint + oxfmt)
 
 </td>
 <td align="center">
@@ -194,11 +194,6 @@ pnpm lint                        # Run OXC lint checks
 pnpm lint:fix                    # Fix linting issues
 pnpm format                      # Format code
 pnpm type-check                  # TypeScript checking
-
-# Testing
-pnpm test                        # Run unit tests
-pnpm test:e2e                    # Run E2E tests
-pnpm test:ci                     # Run tests with coverage + package test:ci
 
 # Database
 pnpm generate:types              # Generate Supabase types helper script
@@ -238,13 +233,12 @@ NEXT_PUBLIC_VERCEL_ANALYTICS=true
 
 - **🤖 AI Integration**: Multi-provider support with streaming responses
 - **🏗️ T3 Foundation**: Next.js + TypeScript + Tailwind CSS
-- **🗃️ Supabase Backend**: PostgreSQL with auth and real-time features  
+- **🗃️ Supabase Backend**: PostgreSQL with auth and real-time features
 - **🌍 Edge-First**: Optimized for global deployment and scaling
 - **🎨 Modern UI**: Shadcn/ui components with Tailwind CSS v4
 - **🔒 Authentication**: Complete auth flow with social providers
 - **🌐 Internationalization**: Built-in i18n support with next-intl
 - **📱 PWA Ready**: Service worker and offline functionality
-- **🧪 Testing**: Comprehensive testing with Vitest and Playwright
 - **📈 Performance**: Bundle analysis and Core Web Vitals optimization
 
 ## Examples
@@ -252,52 +246,50 @@ NEXT_PUBLIC_VERCEL_ANALYTICS=true
 ### AI Chat Integration
 
 ```tsx
-import { useAICompletion } from '@/lib/ai/hooks';
+import { useAICompletion } from '@/lib/ai/hooks'
 
 export function ChatComponent() {
   const { completion, isLoading, generate } = useAICompletion({
     provider: 'openai',
     model: 'gpt-4-turbo',
-  });
+  })
 
   return (
     <div>
-      <button onClick={() => generate('Hello AI!')}>
-        Send Message
-      </button>
+      <button onClick={() => generate('Hello AI!')}>Send Message</button>
       {isLoading && <p>Thinking...</p>}
       {completion && <p>{completion}</p>}
     </div>
-  );
+  )
 }
 ```
 
 ### Protected Route
 
 ```tsx
-import { requireAuth } from '@/lib/auth/auth-helpers';
+import { requireAuth } from '@/lib/auth/auth-helpers'
 
 export default async function DashboardPage() {
-  const user = await requireAuth();
+  const user = await requireAuth()
 
-  return <div>Welcome {user.email}!</div>;
+  return <div>Welcome {user.email}!</div>
 }
 ```
 
 ### Database Integration
 
 ```tsx
-import { createServerClient } from '@/lib/supabase/server';
+import { createServerClient } from '@/lib/supabase/server'
 
 export async function getData() {
-  const supabase = await createServerClient();
-  
+  const supabase = await createServerClient()
+
   const { data, error } = await supabase
     .from('posts')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
 
-  return data;
+  return data
 }
 ```
 
@@ -324,7 +316,9 @@ We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md)
 5. **Open a Pull Request**
 
 ### Commit Convention
+
 We use [Conventional Commits](https://www.conventionalcommits.org/):
+
 - `feat:` - New features
 - `fix:` - Bug fixes
 - `docs:` - Documentation updates
@@ -371,7 +365,7 @@ MIT License - see the [LICENSE](LICENSE) file for details.
 </svg>
 
 - **Issues**: [GitHub Issues](https://github.com/your-org/at3-stack-kit/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/at3-stack-kit/discussions)  
+- **Discussions**: [GitHub Discussions](https://github.com/your-org/at3-stack-kit/discussions)
 - **Email**: <support@entro314-labs.com>
 - **Documentation**: [AT3 Stack Docs](https://at3-stack.dev)
 

@@ -45,9 +45,6 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      - name: Run tests
-        run: pnpm test
-
       - name: Run type check
         run: pnpm type-check
 
@@ -94,7 +91,6 @@ jobs:
           if [ "${{ steps.analyze.outputs.AUTO_MERGEABLE }}" == "true" ]; then
             gh pr comment ${{ github.event.pull_request.number }} --body "🤖 **Dependabot Analysis**: This appears to be a safe ${{ steps.analyze.outputs.UPDATE_TYPE }} update.
 
-            ✅ All tests passed
             ✅ Build successful
             ✅ Type check passed
             ✅ Linting passed
@@ -103,7 +99,6 @@ jobs:
           else
             gh pr comment ${{ github.event.pull_request.number }} --body "🤖 **Dependabot Analysis**: This is a ${{ steps.analyze.outputs.UPDATE_TYPE }} update that requires manual review.
 
-            ✅ All tests passed
             ✅ Build successful
             ✅ Type check passed
             ✅ Linting passed

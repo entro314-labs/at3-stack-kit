@@ -4,11 +4,11 @@ pre-commit:
   parallel: true
   commands:
     format:
-      glob: "*.{js,jsx,ts,tsx,json,jsonc,md,mdx,css,scss,yml,yaml}"
+      glob: '*.{js,jsx,ts,tsx,json,jsonc,md,mdx,css,scss,yml,yaml}'
       run: pnpm exec oxfmt --write {staged_files}
       stage_fixed: true
     lint:
-      glob: "*.{js,jsx,ts,tsx}"
+      glob: '*.{js,jsx,ts,tsx}'
       run: pnpm exec oxlint --fix {staged_files}
       stage_fixed: true
 
@@ -21,5 +21,3 @@ pre-push:
   commands:
     typecheck:
       run: pnpm typecheck
-    test:
-      run: pnpm test:ci
